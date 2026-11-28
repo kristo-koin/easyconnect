@@ -1,0 +1,24 @@
+services:
+  - type: worker
+    name: voucher-relay-worker
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python voucher_relay_worker.py
+    envVars:
+      - key: VOUCHER_RELAY_URL
+        sync: false
+      - key: VOUCHER_RELAY_SECRET
+        sync: false
+      - key: OMADA_CONTROLLER_URL
+        sync: false
+      - key: OMADA_CERT_THUMBPRINT
+        sync: false
+      - key: OMADA_CONTROLLER_ID
+        sync: false
+      - key: OMADA_SITE_ID
+        sync: false
+      - key: OMADA_OPENAPI_CLIENT_ID
+        sync: false
+      - key: OMADA_OPENAPI_CLIENT_SECRET
+        sync: false
